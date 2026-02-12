@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply bg-[#F8FAFC] text-slate-900 font-sans selection:bg-blue-100 selection:text-blue-900;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
+
+@layer components {
+    .clean-glass-card {
+        @apply bg-white border border-slate-200 shadow-[0_8px_30px_rgb(0, 0, 0, 0.04)];
+    }
+
+    .btn-blue-premium {
+        @apply relative overflow-hidden px-10 py-4.5 bg-[#2563EB] text-white rounded-2xl font-black text-sm uppercase tracking-[0.2em] transition-all duration-300 hover:bg-[#1D4ED8] hover:shadow-[0_10px_40px_rgba(37, 99, 235, 0.3)] active:scale-[0.98] shadow-lg shadow-blue-600/20;
+    }
+}
+
+@layer utilities {
+    .bg-grid-blue {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32' fill='none' stroke='rgb(59 130 246 / 0.05)'%3E%3Cpath d='M0 .5H31.5V32'/%3E%3C/svg%3E");
+    }
+
+    .shadow-soft {
+        box-shadow: 0 10px 50px -12px rgba(0, 0, 0, 0.05);
+    }
+}
+
+/* White & Blue Subtle Background */
+.light-mesh-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: #F8FAFC;
+    overflow: hidden;
+}
+
+.light-mesh-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(140px);
+    opacity: 0.1;
+    animation: light-mesh-move 20s infinite alternate ease-in-out;
+}
+
+.lblob-1 {
+    width: 600px;
+    height: 600px;
+    background: #3B82F6;
+    top: -200px;
+    left: -100px;
+}
+
+.lblob-2 {
+    width: 500px;
+    height: 500px;
+    background: #60A5FA;
+    bottom: -100px;
+    right: -100px;
+    animation-delay: -5s;
+}
+
+@keyframes light-mesh-move {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(100px, 50px) scale(1.1);
+    }
+}
+
+/* Custom Scrollbar for Light Mode */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-slate-50;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-slate-200 rounded-full border-2 border-slate-50 hover:bg-slate-300 transition-colors;
+}
+
+/* Visual Validator Accessibility Focus */
+:focus-visible {
+    @apply outline-none ring-4 ring-blue-600/20 border-blue-600 transition-all duration-200;
+}
